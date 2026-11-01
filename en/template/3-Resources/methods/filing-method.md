@@ -55,6 +55,13 @@ duplicates (`x (1).md`), undated states, Claude Code's hidden memory.
 **Judgement** (one AI pass): the planned and the done living side by side, catch-all notes (> ~300
 lines), notes that contradict each other, sleeping projects (3 months for a small one, 1 year for a big one:
 the question is "where are you with it?", not "should it be archived?").
+**At every audit**: look in `AGENTS.md`, `CLAUDE.md`, `MEMORY.md` and the working guidelines for
+two rules that say the opposite, the same rule written twice, or a rule with no stated reason.
+A repeat is removed; a contradiction is put to the human, both texts side by side. Rules that
+contradict each other end up ignored.
+**At the first audit of the month**: archive the past month of the logbook into `4-Archives/logbook/`
+(one file per month, named logbook-YYYY-MM, without rewriting a line), and link it at the top of
+the logbook. A growing logbook becomes unreadable in one go: Claude Code reads about 40 KB per read.
 Suggested frequency: light every week, deep every month. What each audit teaches goes to the
 logbook.
 

@@ -38,6 +38,7 @@ EXCLUDE_DIRS = {".obsidian", ".git", "__pycache__", "to-delete", "node_modules",
                 "session-logs", "worktrees", ".trash"}
 ROOT_ALLOW = {"AGENTS.md", "CLAUDE.md", "LOGBOOK.md", "README.md", "START-HERE.md", "_test_claude.txt"}
 JOURNAL_SKIP = {"LOGBOOK.md"}                 # history may cite paths that no longer exist
+LOGBOOK_ARCHIVES = "logbook-20"              # monthly logbook archives (4-Archives/logbook/)
 REPEATED_NAMES = {"readme.md", "skill.md", ".gitkeep"}   # repeated by convention
 PLACEHOLDERS = {"name", "name|text"}          # [[name]] cited as an example in the notes
 
@@ -96,7 +97,7 @@ def main(vault):
     for name, paths in all_names.items():
         stems[name.rsplit(".", 1)[0]].extend(paths)
     for full, rel in md_files:
-        if os.path.basename(rel) in JOURNAL_SKIP:
+        if os.path.basename(rel) in JOURNAL_SKIP or os.path.basename(rel).startswith(LOGBOOK_ARCHIVES):
             continue
         for m in WIKILINK.finditer(strip_code(read(full))):
             target = norm(m.group(1).strip()).lower()
@@ -111,7 +112,7 @@ def main(vault):
 
     # 4. Cited paths vs disk
     for full, rel in md_files:
-        if os.path.basename(rel) in JOURNAL_SKIP:
+        if os.path.basename(rel) in JOURNAL_SKIP or os.path.basename(rel).startswith(LOGBOOK_ARCHIVES):
             continue
         for m in PATHREF.finditer(read(full)):
             raw = norm(m.group(1).strip()).replace("\\", "/")

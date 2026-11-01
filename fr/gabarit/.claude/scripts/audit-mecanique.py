@@ -38,6 +38,7 @@ EXCLUDE_DIRS = {".obsidian", ".git", "__pycache__", "a-supprimer", "node_modules
                 "journal-sessions", "worktrees", ".trash"}
 ROOT_ALLOW = {"AGENTS.md", "CLAUDE.md", "CARNET-DE-BORD.md", "README.md", "DEMARRER-ICI.md", "_test_claude.txt"}
 JOURNAL_SKIP = {"CARNET-DE-BORD.md"}          # l'histoire peut citer des chemins disparus
+CARNET_ARCHIVES = "carnet-20"                 # archives mensuelles du carnet (4-Archives/carnet-de-bord/)
 NOMS_REPETES = {"_lisez-moi.md", "skill.md", ".gitkeep"}   # répétés par convention
 PLACEHOLDERS = {"nom", "nom|texte"}           # [[nom]] cité comme exemple dans les fiches
 
@@ -96,7 +97,7 @@ def main(vault):
     for name, paths in all_names.items():
         stems[name.rsplit(".", 1)[0]].extend(paths)
     for full, rel in md_files:
-        if os.path.basename(rel) in JOURNAL_SKIP:
+        if os.path.basename(rel) in JOURNAL_SKIP or os.path.basename(rel).startswith(CARNET_ARCHIVES):
             continue
         for m in WIKILINK.finditer(strip_code(lire(full))):
             target = norm(m.group(1).strip()).lower()
@@ -111,7 +112,7 @@ def main(vault):
 
     # 4. Chemins cités vs disque
     for full, rel in md_files:
-        if os.path.basename(rel) in JOURNAL_SKIP:
+        if os.path.basename(rel) in JOURNAL_SKIP or os.path.basename(rel).startswith(CARNET_ARCHIVES):
             continue
         for m in PATHREF.finditer(lire(full)):
             raw = norm(m.group(1).strip()).replace("\\", "/")

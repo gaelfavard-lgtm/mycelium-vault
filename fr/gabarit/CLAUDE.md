@@ -3,7 +3,8 @@
 Lu automatiquement par Claude Code au démarrage. **Toutes les règles vivent dans `AGENTS.md`** —
 source unique, toutes IA. Ne rien dupliquer ici.
 
-## Mémoire — chargée à chaque démarrage
+## Règles et mémoire — chargées à chaque démarrage
+@AGENTS.md
 @_contexte/MEMORY.md
 
 ## Mécanique propre à Claude

@@ -55,6 +55,13 @@ de synchronisation (`x (1).md`), états non datés, mémoire cachée de Claude C
 **Jugement** (une passe IA) : le prévu et le fait qui cohabitent, fiches fourre-tout (> ~300
 lignes), fiches qui se contredisent, projets qui dorment (3 mois pour un petit, 1 an pour un gros :
 la question est « où en es-tu ? », pas « faut-il archiver ? »).
+**À chaque audit** : chercher dans `AGENTS.md`, `CLAUDE.md`, `MEMORY.md` et les consignes de travail
+deux règles qui disent le contraire, la même règle écrite deux fois, ou une règle sans raison d'être.
+Une redite se retire ; une contradiction se présente à l'humain, les deux textes côte à côte. Des règles
+qui se contredisent finissent ignorées.
+**Au premier audit du mois** : archiver le mois écoulé du carnet dans `4-Archives/carnet-de-bord/`
+(un fichier par mois, nommé carnet-AAAA-MM, sans réécrire une ligne), et mettre son lien en tête du
+carnet. Un carnet qui grossit devient illisible d'un bloc : Claude Code lit environ 40 Ko par lecture.
 Fréquence suggérée : courant chaque semaine, de fond chaque mois. Ce que chaque audit apprend va au
 carnet.
 

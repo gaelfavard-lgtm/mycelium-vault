@@ -60,7 +60,7 @@ The simplest way: open `START-HERE.md`, which guides you through five steps with
    Keep these files short: they are read at every session.
 5. **Open Claude Code in the vault folder** (`claude` in a terminal placed at its root).
    On first launch, it asks you to trust the folder and its hooks: that is what
-   activates `settings.json`. Type `/hooks` to check that `Stop` and `PostToolUse` are listed.
+   activates `settings.json`. Type `/hooks` to check that `Stop`, `PostToolUse` and `SessionStart` are listed.
 6. **Optional** — Obsidian to read and edit the notes (open the folder as a vault); the
    scheduled backup (`backup.py`, see below).
 
@@ -74,6 +74,7 @@ Their state lives outside the vault, in `~/.claude/.logbook-guard-state/`.
 |---|---|---|
 | `logbook-guard.py` | `Stop` (end of turn) — **installed** | Refuses **once per session** to hand back control if a vault file has changed (or 5 exchanges have taken place) without `LOGBOOK.md` having moved: the AI must log, or say why there is nothing to log. Also refuses once if a file listed in the `tickets-done.md` register is still lying in `0-Inbox`. |
 | `logging-notice.py` | `PostToolUse` — **installed** | Displays "Logging done" the first time the logbook changes in the session. |
+| `reminder-after-summary.py` | `SessionStart` "compact" — **installed** | Right after an automatic summary of the conversation, reminds the AI to check that the session's decisions are in the logbook: the summary can erase some. |
 | `consent-guard.py` | `PreToolUse` — *optional* | Refuses tools that act **outside the vault** (mail, online database, browser) if your message does not contain a word of consent ("go ahead", "send", "create"…). Read its limits at the top of the file. |
 | `session-extract.py` | `SessionEnd` — *optional* | Drops a text extract of each session into `_context/session-logs/`. ⚠️ Everything that was said then enters the vault. |
 | `mechanical-audit.py` | by hand | Report of discrepancies: broken links, cited paths that do not exist, duplicates, sync copies, undated states. Modifies nothing. `python .claude/scripts/mechanical-audit.py .` |
@@ -119,6 +120,9 @@ Drawn from public reports about other AI-kept vaults, and from using this one:
 - **Too many commands, too much taxonomy.** Those who last use 3 to 5
   commands, not 25, and a coarse breakdown. → The template ships none: add them
   the second time the need comes back.
+- **The growing logbook.** Beyond about 40 KB, Claude Code no longer reads a file in one go:
+  a logbook spanning several months becomes costly to reread, then unreadable. → The audit at the
+  start of the month archives the past month into `4-Archives/logbook/` (filing method, §4).
 - **Hidden memory.** Claude Code can keep a private memory outside the vault, invisible to
   other AIs. → Disable it if you want everything to live in the vault (`"autoMemoryEnabled": false`
   in `settings.json`); the audit checks that it stays empty.

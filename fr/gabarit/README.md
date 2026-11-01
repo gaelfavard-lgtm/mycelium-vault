@@ -60,7 +60,7 @@ Le plus simple : ouvre `DEMARRER-ICI.md`, qui te guide en cinq étapes avec Clau
    Garde ces fichiers courts : ils sont lus à chaque séance.
 5. **Ouvre Claude Code dans le dossier du coffre** (`claude` dans un terminal placé à sa racine).
    Au premier lancement, il demande de faire confiance au dossier et à ses hooks : c'est ce qui
-   active `settings.json`. Tape `/hooks` pour vérifier que `Stop` et `PostToolUse` sont listés.
+   active `settings.json`. Tape `/hooks` pour vérifier que `Stop`, `PostToolUse` et `SessionStart` sont listés.
 6. **Facultatif** — Obsidian pour lire et éditer les notes (ouvrir le dossier comme coffre) ; la
    sauvegarde planifiée (`sauvegarde.py`, voir plus bas).
 
@@ -74,6 +74,7 @@ Leur état vit hors du coffre, dans `~/.claude/.etat-garde-carnet/`.
 |---|---|---|
 | `garde-carnet.py` | `Stop` (fin de tour) — **installé** | Refuse **une fois par séance** de rendre la main si un fichier du coffre a changé (ou 5 échanges ont eu lieu) sans que `CARNET-DE-BORD.md` ait bougé : l'IA doit consigner ou dire pourquoi il n'y a rien à consigner. Refuse aussi une fois si un fichier inscrit au registre `tickets-traites.md` traîne encore dans `0-Inbox`. |
 | `notif-consignation.py` | `PostToolUse` — **installé** | Affiche « Consignation faite » la première fois que le carnet change dans la séance. |
+| `rappel-apres-resume.py` | `SessionStart` « compact » — **installé** | Juste après un résumé automatique de la conversation, rappelle à l'IA de vérifier que les décisions de la séance sont au carnet : le résumé peut en effacer. |
 | `garde-accord.py` | `PreToolUse` — *facultatif* | Refuse les outils qui agissent **hors du coffre** (mail, base en ligne, navigateur) si ton message ne contient pas un mot d'accord (« vas-y », « envoie », « crée »…). Lis ses limites en tête du fichier. |
 | `extrait-session.py` | `SessionEnd` — *facultatif* | Dépose un extrait texte de chaque séance dans `_contexte/journal-sessions/`. ⚠️ Tout ce qui s'est dit entre alors dans le coffre. |
 | `audit-mecanique.py` | à la main | Rapport d'écarts : liens cassés, chemins cités qui n'existent pas, doublons, copies de synchro, états non datés. Ne modifie rien. `python .claude/scripts/audit-mecanique.py .` |
@@ -119,6 +120,9 @@ Tirés des signalements publics d'autres coffres tenus par IA, et de l'usage de 
 - **Trop de commandes, trop de taxonomie.** Ceux qui tiennent dans la durée utilisent 3 à 5
   commandes, pas 25, et un découpage grossier. → Le gabarit n'en livre aucune : ajoute-les
   à la deuxième fois que le besoin revient.
+- **Le carnet qui grossit.** Au-delà d'environ 40 Ko, Claude Code ne lit plus un fichier d'un bloc :
+  un carnet de plusieurs mois devient coûteux à relire, puis illisible. → L'audit du début de mois
+  archive le mois écoulé dans `4-Archives/carnet-de-bord/` (méthode de rangement, §4).
 - **La mémoire cachée.** Claude Code peut garder une mémoire privée hors du coffre, invisible aux
   autres IA. → Désactive-la si tu veux que tout vive dans le coffre (`"autoMemoryEnabled": false`
   dans `settings.json`) ; l'audit vérifie qu'elle reste vide.

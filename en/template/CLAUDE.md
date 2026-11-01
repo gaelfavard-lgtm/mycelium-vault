@@ -3,7 +3,8 @@
 Read automatically by Claude Code at startup. **All the rules live in `AGENTS.md`** —
 single source, all AIs. Duplicate nothing here.
 
-## Memory — loaded at every startup
+## Rules and memory — loaded at every startup
+@AGENTS.md
 @_context/MEMORY.md
 
 ## Claude-specific mechanics
